@@ -1,0 +1,63 @@
+.app-shell {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.app-shell main {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: var(--sidebar-width) 1fr;
+}
+
+.workspace {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 48px 1fr;
+}
+
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+.app-footer {
+  display: flex;
+  height: var(--footer-height);
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: var(--color-text);
+  color: var(--color-surface);
+  font: 400 9px var(--font-mono);
+}
+
+.loading-view {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font: 700 11px var(--font-mono);
+}
+
+@media (max-width: 800px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 150px;
+  }
+
+  .workspace {
+    grid-row: 1;
+  }
+
+  .app-footer span:last-child {
+    display: none;
+  }
+}

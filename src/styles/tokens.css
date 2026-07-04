@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --color-canvas: #f4f0e7;
+  --color-surface: #fffdf8;
+  --color-text: #20252b;
+  --color-muted: #6f746f;
+  --color-border: #dcd7cb;
+  --color-subtle: #ebe6db;
+  --color-accent: #e64f38;
+  --color-success: #29936f;
+  --shadow-floating: 0 12px 32px rgb(46 48 38 / 10%);
+  --radius-small: 4px;
+  --radius-medium: 6px;
+  --radius-large: 10px;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --header-height: 76px;
+  --footer-height: 28px;
+  --sidebar-width: 300px;
+}
+
+[data-theme='dark'] {
+  --color-canvas: #171b1f;
+  --color-surface: #22272c;
+  --color-text: #f0eee8;
+  --color-muted: #a7aaa7;
+  --color-border: #3a4146;
+  --color-subtle: #30363c;
+  --shadow-floating: 0 12px 32px rgb(0 0 0 / 38%);
+}

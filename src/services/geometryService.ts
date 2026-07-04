@@ -1,8 +1,9 @@
 import type { PlacedTrack } from '../models/PlacedTrack';
 import type { PlacedTrackGeometry } from '../models/PlacedTrackGeometry';
 import { TRACK_BY_ID } from '../data/trackCatalog';
+import { getEffectiveTurnSign } from './trackOrientationService';
 
-const radians = (degrees: number) => degrees * Math.PI / 180;
+const radians = (degrees: number) => (degrees * Math.PI) / 180;
 
 export function calculateCourseGeometry(pieces: readonly PlacedTrack[]): PlacedTrackGeometry[] {
   let x = 0;
@@ -19,7 +20,7 @@ export function calculateCourseGeometry(pieces: readonly PlacedTrack[]): PlacedT
     let center: { x: number; y: number } | undefined;
 
     if (definition.kind === 'curve' && definition.radius && definition.angle && definition.turn) {
-      const direction = (definition.turn === 'left' ? 1 : -1) * (piece.flipped ? -1 : 1);
+      const direction = getEffectiveTurnSign(definition, piece);
       const angle = radians(definition.angle * direction);
       const startAngle = radians(heading);
       center = {
@@ -38,12 +39,22 @@ export function calculateCourseGeometry(pieces: readonly PlacedTrack[]): PlacedT
     elevation += definition.exit.elevation;
 
     return {
-      index, definition, start, end: { x, y }, center, heading: startHeading,
-      endHeading: heading, elevation: startElevation, endElevation: elevation,
+      index,
+      definition,
+      start,
+      end: { x, y },
+      center,
+      heading: startHeading,
+      endHeading: heading,
+      elevation: startElevation,
+      endElevation: elevation,
     };
   });
 }
 
 export function courseLength(pieces: readonly PlacedTrack[]): number {
-  return pieces.reduce((total, piece) => total + (TRACK_BY_ID.get(piece.definitionId)?.length ?? 0), 0);
+  return pieces.reduce(
+    (total, piece) => total + (TRACK_BY_ID.get(piece.definitionId)?.length ?? 0),
+    0,
+  );
 }

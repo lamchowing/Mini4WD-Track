@@ -4,4 +4,5 @@ export interface TrackModel {
   readonly pitchDegrees?: number;
   readonly offset?: readonly [number, number, number];
   readonly recenter?: boolean;
+  readonly lateralScale?: -1 | 1;
 }

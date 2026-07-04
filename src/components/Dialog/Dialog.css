@@ -1,0 +1,125 @@
+.modal-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  padding: 20px;
+  background: rgb(23 27 31 / 67%);
+  backdrop-filter: blur(3px);
+  place-items: center;
+}
+
+.modal {
+  overflow: hidden;
+  width: min(620px, 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 47%);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialog-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.dialog-close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+
+.saved-list {
+  overflow: auto;
+  min-height: 180px;
+  max-height: 55vh;
+  padding: 15px 24px;
+}
+
+.saved-card {
+  display: grid;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: 12px;
+  grid-template-columns: 58px 1fr auto 30px;
+}
+
+.saved-thumb {
+  display: grid;
+  height: 48px;
+  border-radius: var(--radius-small);
+  background: var(--color-subtle);
+  font: 700 15px var(--font-mono);
+  place-content: center;
+  text-align: center;
+}
+
+.saved-thumb small,
+.saved-card div small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 9px;
+}
+
+.delete-saved {
+  padding: 5px;
+  border: 0;
+  background: transparent;
+}
+
+.no-saved {
+  padding: 30px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border);
+  gap: 8px;
+}
+
+.export-modal {
+  max-width: 520px;
+}
+
+.export-summary {
+  display: flex;
+  align-items: center;
+  padding: 38px 30px;
+  background: var(--color-canvas);
+  gap: 18px;
+}
+
+.export-summary h3,
+.export-summary p {
+  margin: 0;
+}
+
+.export-summary p {
+  margin-top: 5px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .dialog-actions {
+    flex-wrap: wrap;
+  }
+}

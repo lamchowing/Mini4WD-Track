@@ -9,6 +9,8 @@ Object.defineProperty(globalThis, 'localStorage', {
     removeItem: (key: string) => memory.delete(key),
     clear: () => memory.clear(),
     key: (index: number) => [...memory.keys()][index] ?? null,
-    get length() { return memory.size; },
+    get length() {
+      return memory.size;
+    },
   },
 });

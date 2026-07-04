@@ -8,6 +8,11 @@ export function downloadFile(contents: BlobPart, filename: string, type: string)
 }
 
 export function filenameFor(name: string, extension: string): string {
-  const slug = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'course';
+  const slug =
+    name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '') || 'course';
   return `${slug}.${extension}`;
 }

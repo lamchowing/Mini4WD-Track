@@ -1,0 +1,16 @@
+.three-view canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.model-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 11px;
+  border-radius: var(--radius-small);
+  background: rgb(23 27 31 / 80%);
+  color: white;
+  font: 700 9px var(--font-mono);
+  letter-spacing: 0.1em;
+}
